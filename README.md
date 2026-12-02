@@ -8,13 +8,13 @@ A shell-like program that mounts a FAT32 image and lets you inspect and modify i
 - Robyn Wilson
 
 ## Division of Labor
-- **Part 1 (Mount):** Arinze Abanah, Juan Medina Molina, Robyn Wilson
-- **Part 2 (Navigation):** Arinze Abanah
-- **Part 3 (Create):** Juan Medina Molina
-- **Part 4 (Read):** Robyn Wilson
-- **Part 5 (Update):** Arinze Abanah, Juan Medina Molina
+- **Part 1 (Mount):** Juan Medina Molina
+- **Part 2 (Navigation):** Juan Medina Molina
+- **Part 3 (Create):** Arinze Abanah
+- **Part 4 (Read):** Arinze Abanah
+- **Part 5 (Update):** Robyn Wilson
 - **Part 6 (Delete):** Robyn Wilson
-- **Extra Credit:** TBD
+- **Extra Credit:** Arinze Abanah, Juan Medina Molina, Robyn Wilson
 
 ## File Listing
 ```
