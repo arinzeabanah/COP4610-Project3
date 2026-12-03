@@ -17,6 +17,7 @@ typedef struct {
     uint32_t parents[MAX_DIR_DEPTH];/* clusters of the directories above cwd; cd .. pops */
     size_t depth;                   /* number of entries in parents (0 at root) */
     bool running;                   /* set to false by exit */
+    OpenFile open_files[MAX_OPEN_FILES]; /* files opened with "open" (Part 4) */
 } Shell;
 
 /* Every command has this signature; tokens->items[0] is the command name. */
