@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "fat32.h"
 #include "lexer.h"
+#include "openfile.h"
 
 #define MAX_PATH_LEN 4096
 #define MAX_DIR_DEPTH 256
