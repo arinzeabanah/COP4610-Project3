@@ -31,5 +31,25 @@ void cmd_exit(Shell *shell, tokenlist *tokens);
 void cmd_cd(Shell *shell, tokenlist *tokens);
 void cmd_ls(Shell *shell, tokenlist *tokens);
 
+/* Part 3: Create */
+void cmd_mkdir(Shell *shell, tokenlist *tokens);
+void cmd_creat(Shell *shell, tokenlist *tokens);
+
+/* Part 4: Read */
+void cmd_open(Shell *shell, tokenlist *tokens);
+void cmd_close(Shell *shell, tokenlist *tokens);
+void cmd_lsof(Shell *shell, tokenlist *tokens);
+void cmd_lseek(Shell *shell, tokenlist *tokens);
+void cmd_read(Shell *shell, tokenlist *tokens);
+
+/* Part 4 helpers, also for Part 5 (write) and Part 6:
+ * find_open_file looks up name in the current directory and prints the error and
+ * returns -1 if it does not exist, is a directory, or is not open. Otherwise it
+ * fills out and returns the index into shell->open_files. */
+int find_open_file(Shell *shell, const char *name, DirEntry *out);
+/* Copies len bytes starting at offset of the file into buf. False on a broken chain. */
+bool file_read_bytes(FAT32 *fs, const DirEntry *file, uint32_t offset, uint32_t len,
+                     uint8_t *buf);
+
 /* Prints a uniform error message for a command given the wrong number of arguments. */
 void print_usage_error(const char *usage);
