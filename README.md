@@ -17,7 +17,6 @@ corrupting it.
 * Part 4 (Read): Arinze Abanah
 * Part 5 (Update): Robyn Wilson
 * Part 6 (Delete): Robyn Wilson
-* Extra Credit: Arinze Abanah, Juan Medina Molina, Robyn Wilson
 
 ## File Listing
 
@@ -63,7 +62,7 @@ make clean
 
 ## Extra Credit
 
-* TBD
+* None.
 
 ## Considerations
 

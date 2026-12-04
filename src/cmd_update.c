@@ -184,7 +184,8 @@ void cmd_write(Shell *shell, tokenlist *tokens)
 
 /* ---------- mv ---------- */
 
-/* Gives the entry a new name in the same directory. */
+/* Gives the entry a new name in the same directory. The name is changed in place, so this
+ * works even when the directory is full and the disk has no free clusters. */
 static bool rename_entry(Shell *shell, const DirEntry *source,
                          const uint8_t name[DIR_NAME_LEN])
 {
@@ -196,10 +197,11 @@ static bool rename_entry(Shell *shell, const DirEntry *source,
     memcpy(raw, name, DIR_NAME_LEN);
     raw[DIR_OFF_NT_FLAGS] = 0;
 
-    /* An old long name would no longer match, so remove it and re-add the entry. */
-    if (!dir_add_entry(fs, shell->cwd_cluster, raw, NULL, NULL))
+    /* An old long name would no longer match the new short name, so remove it first
+     * (its checksum is taken from the old name). */
+    if (!dir_remove_long_name(fs, shell->cwd_cluster, source))
         return false;
-    return dir_remove_entry(fs, shell->cwd_cluster, source);
+    return dir_write_entry(fs, source->dir_cluster, source->entry_offset, raw);
 }
 
 /* Points a moved directory's ".." entry at its new parent (stored as 0 for the root). */

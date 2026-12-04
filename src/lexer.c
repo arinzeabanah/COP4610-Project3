@@ -52,13 +52,16 @@ tokenlist *get_tokens(char *input) {
 	char *tok = strtok(buf, " \t\r");
 	while (tok != NULL)
 	{
-		/* A quoted string is one token, from its opening quote to the last quote
-		 * on the line, so the spaces inside it are kept. */
+		/* A quoted string is one token, from its opening quote to the first quote that
+		 * ends a word, so the spaces inside it are kept and anything after it is a
+		 * separate token. */
 		if (tok[0] == '"') {
 			size_t start = tok - buf;
-			char *close = strrchr(input + start, '"');
-			/* the closing quote must end the token */
-			if (close > input + start && strchr(" \t\r", close[1]) != NULL) {
+			char *close = input + start + 1;
+			while ((close = strchr(close, '"')) != NULL &&
+			       strchr(" \t\r", close[1]) == NULL)
+				close++;
+			if (close != NULL) {
 				size_t end = close - input + 1;
 				strcpy(buf + start, input + start);  /* undo strtok's cuts */
 				if (buf[end] != '\0') {

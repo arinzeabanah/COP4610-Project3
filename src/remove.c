@@ -33,7 +33,9 @@ static bool mark_deleted(FAT32 *fs, uint32_t cluster, uint32_t offset)
     return dir_write_entry(fs, cluster, offset, raw);
 }
 
-bool dir_remove_entry(FAT32 *fs, uint32_t dir_start, const DirEntry *entry)
+/* Marks the long-name slots of entry as deleted, and the entry itself unless keep_short. */
+static bool remove_slots(FAT32 *fs, uint32_t dir_start, const DirEntry *entry,
+                         bool keep_short)
 {
     if (!chain_valid(fs, dir_start))
         return false;
@@ -51,7 +53,7 @@ bool dir_remove_entry(FAT32 *fs, uint32_t dir_start, const DirEntry *entry)
             const uint8_t *raw = buf + off;
             if (cluster == entry->dir_cluster && off == entry->entry_offset) {
                 uint8_t sum = short_name_checksum(entry->raw_name);
-                ok = mark_deleted(fs, cluster, off);
+                ok = keep_short || mark_deleted(fs, cluster, off);
                 for (int i = 0; ok && i < count; i++)
                     if (lfn[i].checksum == sum)
                         ok = mark_deleted(fs, lfn[i].cluster, lfn[i].offset);
@@ -75,6 +77,16 @@ bool dir_remove_entry(FAT32 *fs, uint32_t dir_start, const DirEntry *entry)
     }
     free(buf);
     return false;
+}
+
+bool dir_remove_entry(FAT32 *fs, uint32_t dir_start, const DirEntry *entry)
+{
+    return remove_slots(fs, dir_start, entry, false);
+}
+
+bool dir_remove_long_name(FAT32 *fs, uint32_t dir_start, const DirEntry *entry)
+{
+    return remove_slots(fs, dir_start, entry, true);
 }
 
 bool fat_free_chain(FAT32 *fs, uint32_t start)
