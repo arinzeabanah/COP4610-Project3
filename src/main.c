@@ -12,7 +12,7 @@ typedef struct {
     command_fn fn;
 } Command;
 
-/* Add new commands here (mkdir, creat, open, ...). */
+/* Every shell command and the function that runs it. */
 static const Command COMMANDS[] = {
     { "info", cmd_info },
     { "exit", cmd_exit },
@@ -25,6 +25,10 @@ static const Command COMMANDS[] = {
     { "lsof",  cmd_lsof },
     { "lseek", cmd_lseek },
     { "read",  cmd_read },
+    { "write", cmd_write },
+    { "mv",    cmd_mv },
+    { "rm",    cmd_rm },
+    { "rmdir", cmd_rmdir },
 };
 
 #define NUM_COMMANDS (sizeof(COMMANDS) / sizeof(COMMANDS[0]))
