@@ -42,6 +42,14 @@ void cmd_lsof(Shell *shell, tokenlist *tokens);
 void cmd_lseek(Shell *shell, tokenlist *tokens);
 void cmd_read(Shell *shell, tokenlist *tokens);
 
+/* Part 5: Update */
+void cmd_write(Shell *shell, tokenlist *tokens);
+void cmd_mv(Shell *shell, tokenlist *tokens);
+
+/* Part 6: Delete */
+void cmd_rm(Shell *shell, tokenlist *tokens);
+void cmd_rmdir(Shell *shell, tokenlist *tokens);
+
 /* Part 4 helpers, also for Part 5 (write) and Part 6:
  * find_open_file looks up name in the current directory and prints the error and
  * returns -1 if it does not exist, is a directory, or is not open. Otherwise it
